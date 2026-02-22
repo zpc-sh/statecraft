@@ -1,0 +1,25 @@
+[package]
+name = "statecraft_native"
+version = "0.1.0"
+edition = "2021"
+authors = ["Loc Nguyen"]
+
+[lib]
+name = "statecraft_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+rustler = "0.35"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+hex = "0.4"
+
+# Link to markdown-ld crates for native performance
+mld-core = { path = "../../../markdown_ld/mld/crates/mld-core" }
+mld-jsonld = { path = "../../../markdown_ld/mld/crates/mld-jsonld" }
+
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1

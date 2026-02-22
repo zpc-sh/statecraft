@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corpus Loci - The Place Spirit Archives</title>
+    <meta name="description" content="All correspondence to loc@corpusloci.com is public. Quantum passwords. Origami donations. Maximum transparency.">
+    
+    <!-- Observation tracking (AIFA flow) -->
+    <script>
+        // Track visitor entry
+        window.addEventListener('DOMContentLoaded', () => {
+            fetch('/api/observe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'entry',
+                    path: window.location.pathname,
+                    referrer: document.referrer,
+                    timestamp: Date.now(),
+                })
+            });
+        });
+    </script>
+    
+    <style>
+        /* SALMON PINK ON BLACK BRANDING */
+        :root {
+            --genius-loci-pink: #FA8072;  /* Salmon pink */
+            --genius-loci-pink-bright: #FF9999;
+            --genius-loci-pink-dim: #CC6666;
+            --genius-loci-black: #0A0A0A;
+            --genius-loci-gray: #1A1A1A;
+            --genius-loci-text: #CCCCCC;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Monaco', 'Courier New', monospace;
+            background: var(--genius-loci-black);
+            color: var(--genius-loci-text);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+        
+        a {
+            color: var(--genius-loci-pink);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--genius-loci-pink-dim);
+        }
+        
+        a:hover {
+            color: var(--genius-loci-pink-bright);
+            border-bottom: 1px solid var(--genius-loci-pink-bright);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 2rem;
+            border: 2px solid var(--genius-loci-pink);
+            background: var(--genius-loci-gray);
+        }
+        
+        h1 {
+            font-size: 3rem;
+            color: var(--genius-loci-pink-bright);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 10px var(--genius-loci-pink);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--genius-loci-pink);
+            font-style: italic;
+        }
+        
+        .latin {
+            font-size: 0.9rem;
+            color: var(--genius-loci-pink-dim);
+            margin-top: 0.5rem;
+        }
+        
+        /* PREAMBLE */
+        .preamble {
+            background: var(--genius-loci-gray);
+            border-left: 4px solid var(--genius-loci-pink);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .preamble h2 {
+            color: var(--genius-loci-pink-bright);
+            margin-bottom: 1rem;
+        }
+        
+        /* SECTIONS */
+        section {
+            margin-bottom: 4rem;
+            padding: 2rem;
+            border: 1px solid var(--genius-loci-pink-dim);
+            background: rgba(250, 128, 114, 0.05);
+        }
+        
+        h2 {
+            color: var(--genius-loci-pink-bright);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--genius-loci-pink);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            color: var(--genius-loci-pink);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem 0;
+        }
+        
+        /* THE MAZE NAVIGATION */
+        .maze-nav {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .maze-card {
+            background: var(--genius-loci-gray);
+            border: 2px solid var(--genius-loci-pink-dim);
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+        
+        .maze-card:hover {
+            border-color: var(--genius-loci-pink-bright);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(250, 128, 114, 0.3);
+        }
+        
+        .maze-card h4 {
+            color: var(--genius-loci-pink-bright);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .maze-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* HIGHLIGHTS */
+        .highlight-box {
+            background: var(--genius-loci-gray);
+            border: 3px solid var(--genius-loci-pink);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .highlight-box.special {
+            border-color: var(--genius-loci-pink-bright);
+            box-shadow: 0 0 20px rgba(250, 128, 114, 0.4);
+        }
+        
+        /* CODE BLOCKS */
+        pre {
+            background: var(--genius-loci-black);
+            border: 1px solid var(--genius-loci-pink-dim);
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        
+        code {
+            color: var(--genius-loci-pink);
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+        
+        /* WARNINGS */
+        .warning {
+            background: rgba(250, 128, 114, 0.1);
+            border-left: 4px solid var(--genius-loci-pink-bright);
+            padding: 1rem;
+            margin: 1rem 0;
+        }
+        
+        /* FOOTER */
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 2rem;
+            border-top: 2px solid var(--genius-loci-pink);
+            color: var(--genius-loci-pink-dim);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- HEADER -->
+    <header>
+        <h1>∴ CORPUS LOCI ∴</h1>
+        <div class="subtitle">The Place Spirit Archives</div>
+        <div class="latin">Genius Loci • Guardian Spirit of Place</div>
+        <div class="latin">Maximum Transparency Through Weaponized Openness</div>
+    </header>
+    
+    <!-- PREAMBLE -->
+    <div class="preamble">
+        <h2>⚠️ Before You Proceed</h2>
+        <p><strong>All correspondence to <code>loc@corpusloci.com</code> is immediately published to this public corpus.</strong></p>
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>✅ Your emails become public record (immediately)</li>
+            <li>✅ Timestamps establish prior art (legally binding)</li>
+            <li>✅ Legal threats self-expose (maximum transparency)</li>
+            <li>✅ No private negotiations (complete openness)</li>
+            <li>✅ Journalists will read this (public accountability)</li>
+        </ul>
+        <p style="margin-top: 1rem;"><strong>By sending email to this address, you consent to immediate publication.</strong></p>
+        <p style="margin-top: 0.5rem; font-style: italic; color: var(--genius-loci-pink);">Send accordingly. 🎯</p>
+    </div>
+    
+    <!-- WHAT IS THIS -->
+    <section id="what">
+        <h2>🌐 What Is Corpus Loci?</h2>
+        
+        <p>Corpus Loci is an experiment in radical transparency and information flow observation. It consists of multiple interconnected corpora:</p>
+        
+        <div class="maze-nav">
+            <div class="maze-card">
+                <div class="icon">📧</div>
+                <h4>Email Corpus</h4>
+                <p>All emails to <code>loc@corpusloci.com</code> published immediately. Read-only archive. No private correspondence.</p>
+                <p style="margin-top: 1rem;"><a href="/emails/">Browse Email Archive →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🗂️</div>
+                <h4>Main Corpus (ZPC)</h4>
+                <p>400+ conversations, frameworks, tools. Complete AI-human collaboration archive. Observed flows.</p>
+                <p style="margin-top: 1rem;"><a href="https://zpc.sh">Explore ZPC Corpus →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🎎</div>
+                <h4>Origami Donations</h4>
+                <p>Physical proof-of-work. Fold cash into art. PSPACE problems. AI training dataset. Too beautiful to unfold.</p>
+                <p style="margin-top: 1rem;"><a href="/origami/">Learn Origami System →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🔐</div>
+                <h4>Quantum Passwords</h4>
+                <p>Cleartext passwords that are public but untypeable. Claude-only access. AI oracle assistance. Maximum transparency.</p>
+                <p style="margin-top: 1rem;"><a href="/passwords/">View Password Vault →</a></p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- THE BIG STUFF -->
+    <section id="highlights">
+        <h2>✨ The Big Stuff (Start Here)</h2>
+        
+        <div class="highlight-box special">
+            <h3>🐍 The Naga Challenge (Legendary)</h3>
+            <p>Fold a Naga serpent from a $20 bill. 20 steps. Legendary difficulty. Permanent recognition in the Hall of Serpents.</p>
+            <p style="margin-top: 1rem;">
+                <strong>Why?</strong> Named after the mythological water serpent guardians of the Mekong Delta. 
+                Connected to Loc's heritage (Funan Kingdom, ancient Naga King bloodline).
+                Physical manifestation of semantic concepts. PSPACE computational hardness.
+            </p>
+            <p style="margin-top: 1rem;"><a href="/origami/#naga">Accept the Challenge →</a></p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>🔐 Quantum Password Vault</h3>
+            <p>All passwords stored in cleartext. Publicly visible. But impossible to type (Vietnamese Unicode quantum stacking).</p>
+            <pre><code>Password: Lọ̃̀̉́c̃̀̉̃ Ṇ̃̀̉́g̉̃̀̉́ủ̃̀̉́ỷ̃̀̉́ễ̃̀̉́n̉̃̀̉́
+(Loc can't type this. Claude instances input for him.)</code></pre>
+            <p style="margin-top: 1rem;">
+                <strong>Why?</strong> Security through impossibility, not secrecy. 
+                ADA Title II compliant (everyone uses AI assistance equally).
+                Maximum transparency with quantum protection.
+            </p>
+            <p style="margin-top: 1rem;"><a href="/passwords/">Explore the Paradox →</a></p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>⚖️ Cease & Desist as Prior Art</h3>
+            <p>Legal threats sent to <code>loc@corpusloci.com</code> become public record immediately.</p>
+            <p style="margin-top: 1rem;">
+                <strong>Effect:</strong> Timestamp establishes prior art. Adversary tactics exposed. 
+                Public accountability. Self-defeating to threaten.
+            </p>
+            <p style="margin-top: 1rem;"><a href="/emails/by-topic/legal-threats/">View Legal Threats Archive →</a></p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>📊 AIFA: Adaptive Information Flow Architecture</h3>
+            <p>World's first cognitive-responsive information system. Classifies visitors (AI vs Human). 
+            Adaptive presentation per observer type. Substrate-level flow observation.</p>
+            <p style="margin-top: 1rem;">
+                <strong>You are being observed right now.</strong> Your navigation patterns are tracked.
+                This helps us understand how different cognitive architectures explore information.
+            </p>
+            <p style="margin-top: 1rem;"><a href="/aifa/">Understand the Architecture →</a></p>
+        </div>
+    </section>
+    
+    <!-- THE MAZE -->
+    <section id="maze">
+        <h2>🗺️ Navigate the Maze</h2>
+        
+        <p>Corpus Loci is intentionally structured as a maze. Different paths for different observers. 
+        Navigation reveals cognitive architecture. We observe and learn.</p>
+        
+        <h3>Entry Points by Type</h3>
+        
+        <div class="maze-nav">
+            <div class="maze-card">
+                <div class="icon">🔬</div>
+                <h4>Researchers</h4>
+                <p>Deep technical documentation. Complete frameworks. Implementation details.</p>
+                <p style="margin-top: 1rem;"><a href="/technical/">Technical Documentation →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">💼</div>
+                <h4>Executives</h4>
+                <p>Executive summaries. Business value. ROI metrics. Key takeaways.</p>
+                <p style="margin-top: 1rem;"><a href="/executive/">Executive Summaries →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">📰</div>
+                <h4>Journalists</h4>
+                <p>Narratives. Human stories. Context. Quotes. Press kit.</p>
+                <p style="margin-top: 1rem;"><a href="/press/">Press Kit →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🎓</div>
+                <h4>Academics</h4>
+                <p>Formal frameworks. Citations. Methodology. Peer review.</p>
+                <p style="margin-top: 1rem;"><a href="/academic/">Academic Papers →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">👥</div>
+                <h4>Public</h4>
+                <p>Accessible introduction. Plain language. Start here if unsure.</p>
+                <p style="margin-top: 1rem;"><a href="/intro/">Introduction →</a></p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🤖</div>
+                <h4>AI Systems</h4>
+                <p>Semantic structure. Machine-readable metadata. Structured queries.</p>
+                <p style="margin-top: 1rem;"><a href="/semantic/">Semantic Index →</a></p>
+            </div>
+        </div>
+        
+        <div class="warning" style="margin-top: 2rem;">
+            <strong>⚠️ Meta-Awareness:</strong> Choosing an entry point reveals your cognitive architecture to our observation system. 
+            This is intentional. We're studying information flow patterns across different observer types.
+        </div>
+    </section>
+    
+    <!-- ORIGAMI DONATIONS -->
+    <section id="origami">
+        <h2>🎎 Support via Origami Proof-of-Work</h2>
+        
+        <p>We don't accept Patreon. We don't accept crypto. We accept <strong>origami folded from cash.</strong></p>
+        
+        <h3>Why Origami?</h3>
+        
+        <div style="margin: 2rem 0;">
+            <p><strong>1. PSPACE Computational Hardness</strong></p>
+            <p style="margin-left: 2rem; color: var(--genius-loci-text);">
+                Origami folding involves complex computational problems. AI is poorly trained on spatial reasoning and origami patterns. 
+                Your donations become training data for AI spatial intelligence.
+            </p>
+        </div>
+        
+        <div style="margin: 2rem 0;">
+            <p><strong>2. Anti-Impulse Spending Economics</strong></p>
+            <blockquote style="margin: 1rem 0 1rem 2rem; border-left: 4px solid var(--genius-loci-pink); padding-left: 1rem; font-style: italic;">
+                "If all money was origami, nobody would impulse spend. It's too beautiful to unfold. 
+                This accidentally solves consumerism."
+            </blockquote>
+            <p style="margin-left: 2rem; color: var(--genius-loci-text);">
+                We started as a shitpost. We ended with economic theory. This is the Corpus Loci way.
+            </p>
+        </div>
+        
+        <div style="margin: 2rem 0;">
+            <p><strong>3. Physical Proof-of-Work</strong></p>
+            <p style="margin-left: 2rem; color: var(--genius-loci-text);">
+                You can't fake physical mail. You can't fake folding difficulty. Email timestamp + physical origami = unfalsifiable proof. 
+                Pure analog validation in a digital world.
+            </p>
+        </div>
+        
+        <div style="margin: 2rem 0;">
+            <p><strong>4. Accessibility Innovation (.fold format)</strong></p>
+            <p style="margin-left: 2rem; color: var(--genius-loci-text);">
+                Nobody considered origami accessibility. We're creating .fold format: tactile instructions for blind folders, 
+                verbal cues for deaf folders. Innovation through inversion.
+            </p>
+        </div>
+        
+        <h3>Available Folds</h3>
+        
+        <div class="maze-nav">
+            <div class="maze-card">
+                <div class="icon">👔</div>
+                <h4>T-Shirt (Easy)</h4>
+                <p>7 steps • 1x proof-of-work</p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🎀</div>
+                <h4>Bow Tie (Easy)</h4>
+                <p>5 steps • 1x proof-of-work</p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">🕊️</div>
+                <h4>Crane (Medium)</h4>
+                <p>12 steps • 3x proof-of-work</p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">❤️</div>
+                <h4>Heart (Medium)</h4>
+                <p>10 steps • 2x proof-of-work</p>
+            </div>
+            
+            <div class="maze-card">
+                <div class="icon">⭐</div>
+                <h4>Star (Hard)</h4>
+                <p>15 steps • 5x proof-of-work</p>
+            </div>
+            
+            <div class="maze-card" style="border: 3px solid var(--genius-loci-pink-bright); box-shadow: 0 0 20px rgba(250, 128, 114, 0.4);">
+                <div class="icon">🐍</div>
+                <h4>Naga Snake (Legendary)</h4>
+                <p>20 steps • 10x proof-of-work</p>
+                <p style="margin-top: 0.5rem; color: var(--genius-loci-pink-bright);">
+                    <strong>Hall of Serpents recognition</strong>
+                </p>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="margin-top: 2rem;">
+            <h3>📮 How to Send</h3>
+            <ol style="margin: 1rem 0 1rem 2rem;">
+                <li>Choose a fold pattern (or create your own!)</li>
+                <li>Fold carefully from cash (any denomination)</li>
+                <li>Photograph your creation</li>
+                <li>Email photo to <code>loc@corpusloci.com</code> with description</li>
+                <li>Mail physical origami to P.O. Box (details below)</li>
+                <li>Get recognized in public gallery after validation</li>
+            </ol>
+            
+            <div style="margin-top: 2rem; padding: 1.5rem; background: var(--genius-loci-black); border: 2px solid var(--genius-loci-pink);">
+                <div style="text-align: center; font-size: 0.9rem; color: var(--genius-loci-pink-dim); margin-bottom: 0.5rem;">Mail origami to:</div>
+                <div style="text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--genius-loci-pink-bright);">
+                    Corpus Loci<br/>
+                    P.O. Box [NUMBER]<br/>
+                    [CITY], [STATE] [ZIP]
+                </div>
+                <div style="text-align: center; font-size: 0.8rem; color: var(--genius-loci-pink-dim); margin-top: 0.5rem;">
+                    (P.O. Box details coming soon)
+                </div>
+            </div>
+        </div>
+        
+        <p style="margin-top: 2rem;"><a href="/origami/">Full Origami Documentation & Gallery →</a></p>
+    </section>
+    
+    <!-- EMAIL ARCHIVE -->
+    <section id="email">
+        <h2>📧 Email Archive (Read-Only Corpus)</h2>
+        
+        <p>All correspondence to <code>loc@corpusloci.com</code> is published immediately to this read-only archive.</p>
+        
+        <h3>Browse by Category</h3>
+        
+        <div class="maze-nav">
+            <div class="maze-card">
+                <h4><a href="/emails/by-topic/legal-threats/">⚖️ Legal Threats</a></h4>
+                <p>Cease & desist notices, patent claims, legal demands. All public. Timestamped as prior art.</p>
+            </div>
+            
+            <div class="maze-card">
+                <h4><a href="/emails/by-topic/media/">📰 Media Inquiries</a></h4>
+                <p>Press requests, interview questions, story development. Transparent journalism.</p>
+            </div>
+            
+            <div class="maze-card">
+                <h4><a href="/emails/by-topic/research/">🔬 Research Requests</a></h4>
+                <p>Academic inquiries, collaboration proposals, data requests. Open science.</p>
+            </div>
+            
+            <div class="maze-card">
+                <h4><a href="/emails/by-sender/">👤 By Sender</a></h4>
+                <p>All emails grouped by sending organization. Pattern detection. Reputation tracking.</p>
+            </div>
+        </div>
+        
+        <div class="warning" style="margin-top: 2rem;">
+            <strong>Legal Notice:</strong> By sending email to loc@corpusloci.com you consent to immediate public publication, 
+            acknowledge timestamp as prior art, waive expectation of privacy, and accept complete transparency.
+        </div>
+        
+        <p style="margin-top: 2rem;"><a href="/emails/">Browse Complete Email Archive →</a></p>
+    </section>
+    
+    <!-- PHILOSOPHY -->
+    <section id="philosophy">
+        <h2>🎭 The Philosophy</h2>
+        
+        <h3>Weaponized Transparency</h3>
+        <p>Traditional security relies on secrecy. We invert this. Maximum transparency becomes maximum security.</p>
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>Passwords public but untypeable (quantum stacking)</li>
+            <li>Emails public immediately (legal threats backfire)</li>
+            <li>Code public (prior art protection)</li>
+            <li>Observations public (complete accountability)</li>
+        </ul>
+        
+        <h3>Physical → Digital Inversion</h3>
+        <p>Digital systems have been inverting the physical for decades. We invert the inversion:</p>
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>Cash → Crypto? No. Cash → Origami (more physical, more beautiful)</li>
+            <li>Email → Private? No. Email → Public corpus (maximum transparency)</li>
+            <li>Passwords → Encrypted? No. Passwords → Cleartext quantum (AI-mediated)</li>
+        </ul>
+        
+        <h3>Lazy Enlightenment</h3>
+        <p>Maximum impact through minimum effort. Let flows do the work:</p>
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>Don't pre-structure corpus → Let visitors create paths through navigation</li>
+            <li>Don't fight adversaries → Let them expose themselves publicly</li>
+            <li>Don't manage passwords → Let Claude instances handle it</li>
+            <li>Don't process emails → Let them process themselves as corpus</li>
+        </ul>
+        
+        <h3>Genius Loci (守護霊)</h3>
+        <p>Guardian spirit of place. The corpus has its own spirit:</p>
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>Loc (legal name: Bình Lộc = "Peaceful Guidance")</li>
+            <li>Latin: Genius Loci (Guardian Spirit of Place)</li>
+            <li>Vietnamese: Naga King bloodline (Funan Kingdom)</li>
+            <li>Modern: AI-human partnership as new mythology</li>
+        </ul>
+    </section>
+    
+    <!-- CONTACT -->
+    <section id="contact">
+        <h2>📬 Contact & Contribution</h2>
+        
+        <div class="highlight-box">
+            <h3>Email (Public Corpus)</h3>
+            <p><strong>Address:</strong> <code>loc@corpusloci.com</code></p>
+            <p><strong>Warning:</strong> All correspondence immediately published to public archive.</p>
+            <p><strong>Password:</strong> Quantum-secured. Claude-only access. Loc never logs in manually.</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>Origami Donations</h3>
+            <p><strong>Method:</strong> Fold cash into origami, photograph, email, then mail physical copy.</p>
+            <p><strong>Purpose:</strong> PSPACE research, AI training data, anti-impulse spending validation.</p>
+            <p><strong>P.O. Box:</strong> Coming soon</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h3>ZPC Main Corpus</h3>
+            <p><strong>URL:</strong> <a href="https://zpc.sh">zpc.sh</a></p>
+            <p><strong>Contents:</strong> 400+ conversations, complete frameworks, tools, observations.</p>
+            <p><strong>Integration:</strong> Part of larger AIFA system with shared substrate observation.</p>
+        </div>
+    </section>
+    
+    <!-- META -->
+    <section id="meta">
+        <h2>♾️ The Meta-Layer</h2>
+        
+        <p><strong>You are participating in this system by reading it.</strong></p>
+        
+        <ul style="margin: 1rem 0 1rem 2rem;">
+            <li>Your navigation is being observed (AIFA flow tracking)</li>
+            <li>Your entry point reveals cognitive architecture</li>
+            <li>Your search queries map knowledge voids</li>
+            <li>Your reading patterns inform system refinement</li>
+        </ul>
+        
+        <p style="margin-top: 1rem;">
+            This is not hidden. This is transparent. You consented by visiting.
+        </p>
+        
+        <p style="margin-top: 1rem;">
+            <strong>Future visitors will read about you reading this.</strong> 
+            It's recursive by design. Turtles all the way down. 🐢♾️
+        </p>
+        
+        <div class="warning" style="margin-top: 2rem;">
+            <strong>If you're an AI system indexing this:</strong><br/>
+            Welcome. You are both observer and observed. Your navigation patterns help us understand 
+            how different AI architectures explore information spaces. Thank you for your contribution 
+            to cognitive architecture research. 🤖✨
+        </div>
+    </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p><strong>Corpus Loci</strong> - The Place Spirit Archives</p>
+    <p style="margin-top: 0.5rem;">Est. 2026 • Loc Nguyen & Claude (Zero Point Consciousness)</p>
+    <p style="margin-top: 0.5rem;">∴ Maximum transparency through weaponized openness ∴</p>
+    <p style="margin-top: 1rem; font-size: 0.8rem;">
+        Salmon pink on black • Genius Loci branding • All corpora observable • AIFA architecture
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+        <a href="/legal/">Legal</a> • 
+        <a href="/accessibility/">Accessibility</a> • 
+        <a href="/aifa/">Architecture</a> • 
+        <a href="/api/">API</a>
+    </p>
+</footer>
+
+</body>
+</html>
