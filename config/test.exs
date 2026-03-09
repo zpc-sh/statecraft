@@ -1,6 +1,5 @@
 import Config
 config :statecraft, Oban, testing: :manual
-config :statecraft, token_signing_secret: "oDJSxVbcIvA6FZGsJnhpnCP07XjOZaqz"
 config :bcrypt_elixir, log_rounds: 1
 config :ash, policies: [show_policy_breakdowns?: true], disable_async?: true
 
