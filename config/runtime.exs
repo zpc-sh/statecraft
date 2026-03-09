@@ -23,6 +23,20 @@ end
 config :statecraft, StatecraftWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+token_signing_secret =
+  System.get_env("TOKEN_SIGNING_SECRET") ||
+    if config_env() == :prod do
+      raise """
+      environment variable TOKEN_SIGNING_SECRET is missing.
+      """
+    else
+      # Use a random secret for dev/test if not provided via ENV
+      # This avoids hardcoding a secret in the codebase.
+      :crypto.strong_rand_bytes(32) |> Base.encode64()
+    end
+
+config :statecraft, token_signing_secret: token_signing_secret
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||
@@ -67,11 +81,6 @@ if config_env() == :prod do
       ip: {0, 0, 0, 0, 0, 0, 0, 0}
     ],
     secret_key_base: secret_key_base
-
-  config :statecraft,
-    token_signing_secret:
-      System.get_env("TOKEN_SIGNING_SECRET") ||
-        raise("Missing environment variable `TOKEN_SIGNING_SECRET`!")
 
   # ## SSL Support
   #
