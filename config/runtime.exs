@@ -73,6 +73,10 @@ if config_env() == :prod do
       System.get_env("TOKEN_SIGNING_SECRET") ||
         raise("Missing environment variable `TOKEN_SIGNING_SECRET`!")
 
+  config :statecraft, :system_email,
+    from_name: System.get_env("SYSTEM_EMAIL_NAME", "Statecraft"),
+    from_email: System.get_env("SYSTEM_EMAIL_ADDRESS", "noreply@example.com")
+
   # ## SSL Support
   #
   # To get SSL working, you will need to add the `https` key

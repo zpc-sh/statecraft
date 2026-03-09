@@ -98,7 +98,11 @@ config :statecraft,
   ecto_repos: [Statecraft.Repo],
   generators: [timestamp_type: :utc_datetime],
   ash_domains: [Statecraft.Accounts],
-  ash_authentication: [return_error_on_invalid_magic_link_token?: true]
+  ash_authentication: [return_error_on_invalid_magic_link_token?: true],
+  system_email: [
+    from_name: "Statecraft",
+    from_email: "noreply@example.com"
+  ]
 
 # Configure the endpoint
 config :statecraft, StatecraftWeb.Endpoint,
