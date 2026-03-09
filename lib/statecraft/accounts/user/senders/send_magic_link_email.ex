@@ -20,9 +20,11 @@ defmodule Statecraft.Accounts.User.Senders.SendMagicLinkEmail do
         email -> email
       end
 
+    from_name = Application.get_env(:statecraft, :system_email)[:from_name]
+    from_email = Application.get_env(:statecraft, :system_email)[:from_email]
+
     new()
-    # TODO: Replace with your email
-    |> from({"noreply", "noreply@example.com"})
+    |> from({from_name, from_email})
     |> to(to_string(email))
     |> subject("Your login link")
     |> html_body(body(token: token, email: email))
