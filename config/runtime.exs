@@ -37,6 +37,11 @@ token_signing_secret =
 
 config :statecraft, token_signing_secret: token_signing_secret
 
+config :statecraft, :system_email, %{
+  from_name: System.get_env("SYSTEM_EMAIL_NAME", "Statecraft"),
+  from_email: System.get_env("SYSTEM_EMAIL_ADDRESS", "noreply@example.com")
+}
+
 if config_env() == :prod do
   database_url =
     System.get_env("DATABASE_URL") ||

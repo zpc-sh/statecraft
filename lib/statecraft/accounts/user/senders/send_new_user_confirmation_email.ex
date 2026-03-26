@@ -12,9 +12,11 @@ defmodule Statecraft.Accounts.User.Senders.SendNewUserConfirmationEmail do
 
   @impl true
   def send(user, token, _) do
+    %{from_name: from_name, from_email: from_email} =
+      Application.fetch_env!(:statecraft, :system_email)
+
     new()
-    # TODO: Replace with your email
-    |> from({"noreply", "noreply@example.com"})
+    |> from({from_name, from_email})
     |> to(to_string(user.email))
     |> subject("Confirm your email address")
     |> html_body(body(token: token))
