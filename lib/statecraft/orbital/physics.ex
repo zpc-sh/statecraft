@@ -11,7 +11,7 @@ defmodule Statecraft.Orbital.Physics do
   Based on Governance Magi and Orbital Situation Room Design.
   """
 
-  alias Statecraft.Grammar.{LMG, SemanticSignature}
+  alias Statecraft.Grammar.LMG
 
   @type celestial_body :: %{
           id: String.t(),
@@ -183,7 +183,7 @@ defmodule Statecraft.Orbital.Physics do
   @doc """
   Update well strength based on accumulated entanglement.
   """
-  def update_well_strength(well, bodies, contributions) do
+  def update_well_strength(well, _bodies, contributions) do
     total_entanglement =
       Enum.map(well.orbiting_bodies, fn body_id ->
         measure_entanglement(body_id, well.id, contributions)
@@ -196,7 +196,7 @@ defmodule Statecraft.Orbital.Physics do
 
     strength =
       min(
-        (body_count * 0.3 + total_entanglement * 0.005 + age_minutes * 0.01),
+        body_count * 0.3 + total_entanglement * 0.005 + age_minutes * 0.01,
         10.0
       )
 
@@ -238,8 +238,9 @@ defmodule Statecraft.Orbital.Physics do
         name: "#{well_a.name} ↔ #{well_b.name}",
         strength: min(well_a.strength + well_b.strength, 10.0),
         orbiting_bodies: Enum.uniq(well_a.orbiting_bodies ++ well_b.orbiting_bodies),
-        accumulated_entanglement: well_a.accumulated_entanglement + well_b.accumulated_entanglement,
-        status: (if well_a.strength + well_b.strength > 10.0, do: :supercritical, else: :stable),
+        accumulated_entanglement:
+          well_a.accumulated_entanglement + well_b.accumulated_entanglement,
+        status: if(well_a.strength + well_b.strength > 10.0, do: :supercritical, else: :stable),
         created_at: min(well_a.created_at, well_b.created_at)
       }
 
@@ -410,7 +411,11 @@ defmodule Statecraft.Orbital.Physics do
 
   defp orbital_frequency(body, well) do
     # Placeholder: Calculate orbital frequency based on distance and mass
-    distance = LMG.semantic_distance(body.lmg_entity, %{position: well.position || LMG.default_position(:organization)})
+    distance =
+      LMG.semantic_distance(body.lmg_entity, %{
+        position: well.position || LMG.default_position(:organization)
+      })
+
     influence = calculate_influence(body, distance)
     # Simple frequency model
     :math.sqrt(influence / max(distance, 0.1))
