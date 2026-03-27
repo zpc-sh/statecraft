@@ -259,7 +259,14 @@ defmodule Statecraft.Grammar.IFG do
     "packet_#{:crypto.strong_rand_bytes(8) |> Base.encode16(case: :lower)}"
   end
 
-  defp construct_paths(source_id, target_id, flows, max_depth, current_path \\ [], visited \\ MapSet.new()) do
+  defp construct_paths(
+         source_id,
+         target_id,
+         flows,
+         max_depth,
+         current_path \\ [],
+         visited \\ MapSet.new()
+       ) do
     if length(current_path) >= max_depth or MapSet.member?(visited, source_id) do
       []
     else
@@ -287,7 +294,7 @@ defmodule Statecraft.Grammar.IFG do
     end
   end
 
-  defp score_path(hops, source_sig, target_sig, signature_similarity) do
+  defp score_path(hops, _source_sig, _target_sig, signature_similarity) do
     # Score based on:
     # - Signature similarity (40%)
     # - Path quality/strength (30%)

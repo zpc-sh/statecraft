@@ -24,7 +24,7 @@ defmodule Statecraft.SemanticReconstructor do
   This is why collaboration works: **compatible cognitive architectures**.
   """
 
-  alias Statecraft.Grammar.{SemanticSignature, Attention}
+  alias Statecraft.Grammar.SemanticSignature
   alias StatecraftNative
 
   defstruct [
@@ -124,7 +124,8 @@ defmodule Statecraft.SemanticReconstructor do
       end)
 
     # Calculate worthiness P(source worth consuming | reconstruction)
-    worthiness = calculate_worthiness(final_reconstruction, Enum.take(derivatives, n_used), confidence)
+    worthiness =
+      calculate_worthiness(final_reconstruction, Enum.take(derivatives, n_used), confidence)
 
     # Make decision
     should_consume = worthiness > threshold
@@ -150,11 +151,12 @@ defmodule Statecraft.SemanticReconstructor do
   """
   def stream_update(current_state, new_derivative) do
     # Incremental Bayesian update
-    updated_recon = bayesian_update(
-      current_state.reconstruction,
-      new_derivative.semantic_vector,
-      new_derivative.quality
-    )
+    updated_recon =
+      bayesian_update(
+        current_state.reconstruction,
+        new_derivative.semantic_vector,
+        new_derivative.quality
+      )
 
     n_used = current_state.derivatives_used + 1
     confidence = compute_confidence(updated_recon, n_used)
@@ -253,10 +255,13 @@ defmodule Statecraft.SemanticReconstructor do
       # (Simplified: if next derivative is significantly lower quality, stop)
       n < length(derivatives) ->
         next_derivative = Enum.at(derivatives, n)
-        current_avg_quality = derivatives |> Enum.take(n) |> Enum.map(& &1.quality) |> Enum.sum() |> Kernel./(n)
+
+        current_avg_quality =
+          derivatives |> Enum.take(n) |> Enum.map(& &1.quality) |> Enum.sum() |> Kernel./(n)
 
         marginal_info = next_derivative.quality * (1 - current_avg_quality)
-        marginal_cost = 0.5 # Heuristic: ~0.5 info units per 5 min
+        # Heuristic: ~0.5 info units per 5 min
+        marginal_cost = 0.5
 
         marginal_info < marginal_cost
 
@@ -290,9 +295,9 @@ defmodule Statecraft.SemanticReconstructor do
     # Weighted combination (from paper)
     worthiness =
       0.2 * consensus +
-      0.3 * debate +
-      0.3 * novelty +
-      0.2 * confidence_gap
+        0.3 * debate +
+        0.3 * novelty +
+        0.2 * confidence_gap
 
     max(0.0, min(1.0, worthiness))
   end
@@ -351,7 +356,10 @@ defmodule Statecraft.SemanticReconstructor do
     quality = if metadata[:upvotes] && metadata[:upvotes] > 100, do: quality + 0.1, else: quality
 
     # Author reputation
-    quality = if metadata[:author_karma] && metadata[:author_karma] > 10000, do: quality + 0.1, else: quality
+    quality =
+      if metadata[:author_karma] && metadata[:author_karma] > 10000,
+        do: quality + 0.1,
+        else: quality
 
     # Awards/recognition
     quality = if metadata[:awards] && metadata[:awards] > 0, do: quality + 0.1, else: quality
