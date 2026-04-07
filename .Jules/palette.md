@@ -1,0 +1,3 @@
+## 2024-05-14 - Unassociated form labels
+**Learning:** Found an accessibility issue where the `<select>` form input in the Orbital Situation Room's theme selector was not properly associated with its `<label>`. This happens often for custom, ad-hoc form implementations like the one for the theme selector, which are common in internal tools or rapid development cycles. It breaks screen reader support for that specific input.
+**Action:** Always ensure that form inputs have unique `id` attributes that correctly correspond to the `for` attribute in their `<label>` elements, even on standalone `<select>` components outside of `<form>` tags.
