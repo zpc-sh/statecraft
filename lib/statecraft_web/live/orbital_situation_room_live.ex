@@ -272,6 +272,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
           <button
             phx-click="create_well"
             phx-value-name="New Semantic Well"
+            phx-disable-with={gettext("Dropping...")}
             class="mt-4 btn-secondary w-full"
           >
             + Drop Semantic Crystal
@@ -329,7 +330,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
               <div class="text-red-600 font-bold mt-2">
                 ETA to flip: <%= seconds %> seconds ⚡
               </div>
-              <button phx-click="trigger_flip" class="btn-primary mt-2">
+              <button phx-click="trigger_flip" phx-disable-with={gettext("Triggering...")} class="btn-primary mt-2">
                 Trigger Flip Now
               </button>
             <% {:approaching, estimate} -> %>
