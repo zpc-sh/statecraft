@@ -1,0 +1,3 @@
+## 2024-04-18 - Missing ARIA labels on Icon-only Theme Toggle
+**Learning:** The theme toggle widget utilizes icon-only buttons (`hero-computer-desktop-micro`, `hero-sun-micro`, `hero-moon-micro`) without accessible names, making the theme-switching functionality completely opaque to screen reader users. This is a common pattern in Phoenix/LiveView applications that use Heroicons.
+**Action:** When adding or reviewing icon-only interactive elements (like buttons or links), always verify they have a descriptive `aria-label` attribute. Since this app supports internationalization, the `aria-label` should be wrapped in `gettext("...")` rather than using hardcoded strings.
