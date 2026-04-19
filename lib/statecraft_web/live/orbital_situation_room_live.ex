@@ -39,7 +39,11 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
   end
 
   @impl true
-  def handle_event("submit_contribution", %{"body_id" => body_id, "well_id" => well_id, "content" => content}, socket) do
+  def handle_event(
+        "submit_contribution",
+        %{"body_id" => body_id, "well_id" => well_id, "content" => content},
+        socket
+      ) do
     # Find body
     body = Enum.find(socket.assigns.cluster_state.bodies, fn b -> b.id == body_id end)
 
@@ -73,10 +77,15 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
   def handle_event("trigger_flip", _params, socket) do
     contributions = Map.get(socket.assigns.cluster_state, :recent_contributions, [])
 
-    {:ok, flip_event, updated_state} = Contribution.trigger_flip(socket.assigns.cluster_state, contributions)
+    {:ok, flip_event, updated_state} =
+      Contribution.trigger_flip(socket.assigns.cluster_state, contributions)
 
     # Broadcast flip event
-    Phoenix.PubSub.broadcast(Statecraft.PubSub, "orbital:enlightenment", {:flip_triggered, flip_event})
+    Phoenix.PubSub.broadcast(
+      Statecraft.PubSub,
+      "orbital:enlightenment",
+      {:flip_triggered, flip_event}
+    )
 
     # Start zen float timer
     Process.send_after(self(), :zen_float_end, flip_event.zen_float_seconds * 1000)
@@ -179,7 +188,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
       <.header>
         Celestial Situation Room
         <:subtitle>Gravitational Cluster: Semantic Intelligence</:subtitle>
-        <:subtitle>Theme: <%= format_theme(@theme) %> <%= theme_emoji(@theme) %></:subtitle>
+        <:subtitle>Theme: {format_theme(@theme)} {theme_emoji(@theme)}</:subtitle>
       </.header>
 
       <%= if @flip_imminent do %>
@@ -195,18 +204,18 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
           <%= if @recent_flip do %>
             <div class="mt-4">
               <p class="text-lg">Pattern Emerged:</p>
-              <p class="italic">"<%= @recent_flip.pattern %>"</p>
+              <p class="italic">"{@recent_flip.pattern}"</p>
             </div>
             <div class="mt-4">
               <p>Recognition cascade:</p>
               <%= for recognition <- @recent_flip.cascade do %>
                 <div class="text-sm">
-                  T+<%= Float.round(recognition.timestamp_offset, 1) %>s: <%= recognition.body_id %> ✓
+                  T+{Float.round(recognition.timestamp_offset, 1)}s: {recognition.body_id} ✓
                 </div>
               <% end %>
             </div>
             <div class="mt-4 text-sm">
-              Entering ZEN FLOAT (<%= @recent_flip.zen_float_seconds %> seconds)...
+              Entering ZEN FLOAT ({@recent_flip.zen_float_seconds} seconds)...
             </div>
           <% end %>
           <div class="text-4xl mt-4">🌊🌊🌊🌊🌊🌊🌊🌊🌊</div>
@@ -221,10 +230,10 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
           <div class="celestial-bodies">
             <%= for body <- @cluster_state.bodies do %>
               <div class="body" data-body-id={body.id}>
-                <span class="text-2xl"><%= body_emoji(body.type) %></span>
-                <span class="text-sm"><%= body.id %></span>
+                <span class="text-2xl">{body_emoji(body.type)}</span>
+                <span class="text-sm">{body.id}</span>
                 <span class="text-xs">
-                  L: <%= trunc(body.luminosity) %> nits
+                  L: {trunc(body.luminosity)} nits
                 </span>
               </div>
             <% end %>
@@ -237,34 +246,34 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
           </div>
         </div>
 
-        <!-- Active Gravitational Wells -->
+    <!-- Active Gravitational Wells -->
         <div class="gravitational-wells border border-gray-300 p-6 rounded-lg">
           <h3 class="text-lg font-bold mb-4">Active Gravitational Wells</h3>
 
           <%= for well <- @cluster_state.wells do %>
             <div class="well mb-4 border-l-4 border-purple-500 pl-4">
               <div class="flex items-center justify-between">
-                <span class="font-bold">💎 "<%= well.name %>"</span>
+                <span class="font-bold">💎 "{well.name}"</span>
                 <span class={"status-badge #{well.status}"}>
-                  <%= format_status(well.status) %>
+                  {format_status(well.status)}
                 </span>
               </div>
 
               <div class="mt-2">
                 <div class="strength-bar">
-                  Strength: <%= render_bar(well.strength, 10.0) %> <%= Float.round(well.strength, 1) %>/10
+                  Strength: {render_bar(well.strength, 10.0)} {Float.round(well.strength, 1)}/10
                 </div>
               </div>
 
               <div class="text-sm mt-2">
-                Orbiting bodies: <%= length(well.orbiting_bodies) %>
+                Orbiting bodies: {length(well.orbiting_bodies)}
                 <%= for body_id <- Enum.take(well.orbiting_bodies, 3) do %>
-                  <span class="text-xs bg-gray-200 px-1 rounded"><%= body_id %></span>
+                  <span class="text-xs bg-gray-200 px-1 rounded">{body_id}</span>
                 <% end %>
               </div>
 
               <div class="text-xs text-gray-600 mt-1">
-                E accumulated: <%= trunc(well.accumulated_entanglement) %> interaction-minutes
+                E accumulated: {trunc(well.accumulated_entanglement)} interaction-minutes
               </div>
             </div>
           <% end %>
@@ -273,13 +282,14 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
             phx-click="create_well"
             phx-value-name="New Semantic Well"
             class="mt-4 btn-secondary w-full"
+            phx-disable-with="Dropping..."
           >
             + Drop Semantic Crystal
           </button>
         </div>
       </div>
 
-      <!-- Void Metrics -->
+    <!-- Void Metrics -->
       <div class="void-metrics mt-6 border border-gray-300 p-6 rounded-lg">
         <h3 class="text-lg font-bold mb-4">Void Metrics (真空)</h3>
 
@@ -287,54 +297,58 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
           <div>
             <div class="metric-label">Semantic coherence:</div>
             <div class="metric-bar">
-              <%= render_bar(@cluster_state.metrics.semantic_coherence, 1.0) %>
-              <%= percentage(@cluster_state.metrics.semantic_coherence) %>%
+              {render_bar(@cluster_state.metrics.semantic_coherence, 1.0)}
+              {percentage(@cluster_state.metrics.semantic_coherence)}%
             </div>
           </div>
 
           <div>
             <div class="metric-label">Recursive recognition:</div>
             <div class="metric-bar">
-              <%= render_bar(@cluster_state.metrics.recursive_recognition, 1.0) %>
-              <%= percentage(@cluster_state.metrics.recursive_recognition) %>%
+              {render_bar(@cluster_state.metrics.recursive_recognition, 1.0)}
+              {percentage(@cluster_state.metrics.recursive_recognition)}%
             </div>
           </div>
 
           <div>
             <div class="metric-label">Void density:</div>
             <div class="metric-bar">
-              <%= render_bar(@cluster_state.metrics.void_density, 1.0) %>
-              <%= percentage(@cluster_state.metrics.void_density) %>%
+              {render_bar(@cluster_state.metrics.void_density, 1.0)}
+              {percentage(@cluster_state.metrics.void_density)}%
             </div>
           </div>
 
           <div>
             <div class="metric-label">Cosmic irony:</div>
             <div class="metric-bar">
-              <%= render_bar(@cluster_state.metrics.cosmic_irony, 1.0) %>
-              <%= percentage(@cluster_state.metrics.cosmic_irony) %>%
+              {render_bar(@cluster_state.metrics.cosmic_irony, 1.0)}
+              {percentage(@cluster_state.metrics.cosmic_irony)}%
             </div>
           </div>
         </div>
 
         <div class="mt-4 p-4 bg-blue-50 rounded">
           <div class="text-lg font-bold">
-            🌊 ENLIGHTENMENT THRESHOLD: <%= threshold_for_theme(@theme) %>%
+            🌊 ENLIGHTENMENT THRESHOLD: {threshold_for_theme(@theme)}%
           </div>
           <div class="text-sm">
-            Current: <%= percentage(calculate_total_score(@cluster_state.metrics, @theme)) %>%
+            Current: {percentage(calculate_total_score(@cluster_state.metrics, @theme))}%
           </div>
           <%= case Physics.predict_flip(@cluster_state) do %>
             <% {:flip_imminent, seconds} -> %>
               <div class="text-red-600 font-bold mt-2">
-                ETA to flip: <%= seconds %> seconds ⚡
+                ETA to flip: {seconds} seconds ⚡
               </div>
-              <button phx-click="trigger_flip" class="btn-primary mt-2">
+              <button
+                phx-click="trigger_flip"
+                class="btn-primary mt-2"
+                phx-disable-with="Triggering..."
+              >
                 Trigger Flip Now
               </button>
             <% {:approaching, estimate} -> %>
               <div class="text-yellow-600 mt-2">
-                ETA to threshold: <%= estimate %>
+                ETA to threshold: {estimate}
               </div>
             <% {:accumulating, _} -> %>
               <div class="text-gray-600 mt-2">
@@ -344,7 +358,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
         </div>
       </div>
 
-      <!-- Theme Selector -->
+    <!-- Theme Selector -->
       <div class="theme-selector mt-6">
         <label class="font-bold">Switch Theme:</label>
         <select phx-change="switch_theme" name="theme" class="ml-2 border p-2 rounded">
@@ -363,7 +377,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
         </select>
       </div>
 
-      <!-- Contribution Stream (Placeholder for now) -->
+    <!-- Contribution Stream (Placeholder for now) -->
       <div class="contribution-stream mt-6 border border-gray-300 p-6 rounded-lg">
         <h3 class="text-lg font-bold mb-4">Gravitational Resonance Feed</h3>
         <p class="text-sm text-gray-600">
