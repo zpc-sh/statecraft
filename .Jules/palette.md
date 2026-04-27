@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Accessibility Attributes on Multi-State Toggles
+**Learning:** Found an accessibility issue pattern in the app's components regarding multi-state toggles (like theme switchers). The icon-only buttons lacked both `aria-label` for screen readers and `title` attributes (or tooltips) for sighted users, reducing the clarity of their function.
+**Action:** Always ensure that custom icon-only interactive elements, such as toggles or multi-state buttons, have appropriate `aria-label` attributes and `title` attributes (or custom tooltips) to guide users. Ensure `gettext` is used for internationalization on these labels.
