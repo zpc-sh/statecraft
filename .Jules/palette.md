@@ -1,0 +1,3 @@
+## 2026-04-28 - [LiveView A11y & Feedback Patterns]
+**Learning:** In Phoenix LiveView apps, `phx-disable-with` is a critical tool for native interaction feedback. Also, when using `<select>` tags purely with `phx-change`, it's easy to forget proper `<label for="...">` associations which hurts screen reader users. Icon-only buttons with `aria-label` but without `title` attributes lack tooltips for sighted users.
+**Action:** Always verify `phx-disable-with` on async buttons, ensure standalone `phx-change` inputs maintain proper label associations (`id` & `for`), and add `title` alongside `aria-label` on icon-only buttons for comprehensive accessibility.
