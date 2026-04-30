@@ -119,14 +119,34 @@ defmodule Statecraft.Grammar.LMG do
       [latest | _] ->
         # Calculate velocity
         velocity =
-          [:rhythm, :threat, :sophistication, :visibility, :resource, :innovation, :disruption, :intent, :attention]
+          [
+            :rhythm,
+            :threat,
+            :sophistication,
+            :visibility,
+            :resource,
+            :innovation,
+            :disruption,
+            :intent,
+            :attention
+          ]
           |> Enum.map(fn axis ->
-            {axis, (Map.get(entity.position, axis) - Map.get(latest, axis))}
+            {axis, Map.get(entity.position, axis) - Map.get(latest, axis)}
           end)
           |> Enum.into(%{})
 
         # Project forward
-        [:rhythm, :threat, :sophistication, :visibility, :resource, :innovation, :disruption, :intent, :attention]
+        [
+          :rhythm,
+          :threat,
+          :sophistication,
+          :visibility,
+          :resource,
+          :innovation,
+          :disruption,
+          :intent,
+          :attention
+        ]
         |> Enum.map(fn axis ->
           projected = Map.get(entity.position, axis) + Map.get(velocity, axis) * time_steps
           # Clamp to [0, 1]
