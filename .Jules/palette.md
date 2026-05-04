@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility for Custom Icon-only Controls
+**Learning:** Found a pattern where custom UI controls built with buttons and icons (like the theme toggle) lack semantic ARIA grouping, labels, and title tooltips. This makes them invisible or confusing to screen readers and difficult to understand without visual context.
+**Action:** When creating or modifying custom interactive components containing icon-only elements, always wrap them in an appropriate ARIA role (e.g., `role="group"`) with an `aria-label` for context. Add both `aria-label` (for screen readers) and `title` (for sighted users via tooltip) to all icon-only buttons.
