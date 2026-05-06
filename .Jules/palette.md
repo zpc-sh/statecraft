@@ -1,0 +1,3 @@
+## 2024-05-18 - Grouping Icon-Only Toggles
+**Learning:** Icon-only multi-state toggles (like theme switchers) need a parent `role="group"` with an `aria-label` to provide context for screen readers. The individual buttons also need `aria-label`s for screen readers and `title` attributes for sighted users using mice. This ensures the purpose of the group and each option is completely clear to all users.
+**Action:** When adding or reviewing multi-state toggles containing only icons, ensure the parent has `role="group"` and `aria-label`, and the children have both `aria-label` and `title` attributes.
