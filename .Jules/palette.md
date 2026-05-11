@@ -1,0 +1,3 @@
+## 2024-05-15 - [Theme Toggle Multi-State Button Accessibility]
+**Learning:** Found a multi-state icon-only toggle control (for switching between System, Light, and Dark themes) that lacked accessible names and semantic grouping, making it difficult for screen reader users to identify each state and their relationship.
+**Action:** When implementing custom icon-only segmented controls or multi-state toggles, always wrap them in a container with `role="group"` and an `aria-label` describing the overall functionality, and add appropriate `aria-label` and `title` attributes (using `gettext` for i18n) to each individual interactive element.
