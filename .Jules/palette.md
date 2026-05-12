@@ -1,0 +1,3 @@
+## 2024-05-14 - Missing phx-disable-with and Label Associations
+**Learning:** Found a recurring UX/accessibility pattern in LiveView components: buttons triggering async events (`phx-click`) frequently lack native visual feedback states, and standalone `<select>` elements (`phx-change`) often lack explicitly associated `<label>` elements via `for`/`id` attributes, causing poor screen reader experiences.
+**Action:** Always add `phx-disable-with` to any button initiating async LiveView events, and explicitly bind all form controls to their labels using `id` and `for` attributes, even if they are standalone controls not inside a full form block.
