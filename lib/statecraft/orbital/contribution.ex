@@ -120,24 +120,26 @@ defmodule Statecraft.Orbital.Contribution do
 
     if length(well_contributions) < 3 do
       # Not enough derivatives yet
-      {:insufficient_data, %{
-        derivatives_count: length(well_contributions),
-        min_required: 3
-      }}
+      {:insufficient_data,
+       %{
+         derivatives_count: length(well_contributions),
+         min_required: 3
+       }}
     else
       # Convert contributions to derivatives
-      derivatives = Enum.map(well_contributions, fn contrib ->
-        SemanticReconstructor.create_derivative(
-          contrib.content,
-          assess_contribution_quality(contrib),
-          %{
-            body_id: contrib.body_id,
-            timestamp: contrib.timestamp,
-            cosmic_irony: contrib.cosmic_irony,
-            depth: contrib.depth
-          }
-        )
-      end)
+      derivatives =
+        Enum.map(well_contributions, fn contrib ->
+          SemanticReconstructor.create_derivative(
+            contrib.content,
+            assess_contribution_quality(contrib),
+            %{
+              body_id: contrib.body_id,
+              timestamp: contrib.timestamp,
+              cosmic_irony: contrib.cosmic_irony,
+              depth: contrib.depth
+            }
+          )
+        end)
 
       # Reconstruct using SRD framework
       result = SemanticReconstructor.reconstruct(derivatives, threshold: 0.70)
@@ -350,7 +352,8 @@ defmodule Statecraft.Orbital.Contribution do
       bridge_bonus = if length(contribution.wells_referenced) > 1, do: 0.2, else: 0.0
 
       min(
-        avg_overlap * 0.6 + contribution.cosmic_irony * 0.2 + contribution.depth * 0.2 + bridge_bonus,
+        avg_overlap * 0.6 + contribution.cosmic_irony * 0.2 + contribution.depth * 0.2 +
+          bridge_bonus,
         1.0
       )
     end
@@ -377,7 +380,8 @@ defmodule Statecraft.Orbital.Contribution do
 
           %{
             body
-            | entanglement_strength: Map.put(body.entanglement_strength, contribution.well_id, new_strength)
+            | entanglement_strength:
+                Map.put(body.entanglement_strength, contribution.well_id, new_strength)
           }
         else
           body
@@ -396,18 +400,20 @@ defmodule Statecraft.Orbital.Contribution do
 
     base = 0.5
 
-    quality = base +
-      contribution.depth * 0.2 +
-      contribution.cosmic_irony * 0.15 +
-      contribution.semantic_overlap * 0.1 +
-      contribution.resonance_strength * 0.15
+    quality =
+      base +
+        contribution.depth * 0.2 +
+        contribution.cosmic_irony * 0.15 +
+        contribution.semantic_overlap * 0.1 +
+        contribution.resonance_strength * 0.15
 
     # Bonus for bridge contributions (connecting multiple wells)
-    quality = if length(contribution.wells_referenced) > 1 do
-      min(quality + 0.1, 1.0)
-    else
-      quality
-    end
+    quality =
+      if length(contribution.wells_referenced) > 1 do
+        min(quality + 0.1, 1.0)
+      else
+        quality
+      end
 
     max(0.1, min(quality, 1.0))
   end
