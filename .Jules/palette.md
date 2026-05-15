@@ -1,0 +1,3 @@
+## 2024-06-25 - ARIA Labels for Icon-Only Grouped Buttons
+**Learning:** Found that custom theme toggle buttons (System/Light/Dark) were implemented as icon-only `<button>` tags without any `aria-label` or `title` attributes. Sighted users could discern function by icons, but screen readers had no context. Also, they lacked a semantic grouping to indicate they act as a single logical selector.
+**Action:** When implementing a group of icon-only buttons (like theme toggles), wrap them in a container with `role="group"` and an `aria-label` for semantic grouping. Additionally, ensure each button has an `aria-label` for screen readers and a `title` attribute for sighted users (tooltips).
