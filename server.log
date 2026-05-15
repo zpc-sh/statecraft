@@ -1,0 +1,66 @@
+Compiling 38 files (.ex)
+Generating Statecraft.Cldr for 2 locales named [:en, :und] with a default locale named :en
+
+06:29:47.905 [warning] Statecraft.Cldr: No Cldr provider modules were configured. Attempting to configure known Cldr providers.
+     warning: variable "source_sig" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 290 │   defp score_path(hops, source_sig, target_sig, signature_similarity) do
+     │                         ~~~~~~~~~~
+     │
+     └─ lib/statecraft/grammar/ifg.ex:290:25: Statecraft.Grammar.IFG.score_path/4
+
+     warning: variable "target_sig" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 290 │   defp score_path(hops, source_sig, target_sig, signature_similarity) do
+     │                                     ~~~~~~~~~~
+     │
+     └─ lib/statecraft/grammar/ifg.ex:290:37: Statecraft.Grammar.IFG.score_path/4
+
+
+06:29:48.485 [warning] Statecraft.Cldr: The CLDR provider module Cldr.Calendar.Backend was not found
+
+06:29:48.487 [warning] Statecraft.Cldr: The CLDR provider module Cldr.DateTime.Backend was not found
+
+06:29:48.489 [warning] Statecraft.Cldr: The CLDR provider module Cldr.List.Backend was not found
+
+06:29:48.491 [warning] Statecraft.Cldr: The CLDR provider module Cldr.PersonName.Backend was not found
+
+06:29:48.492 [warning] Statecraft.Cldr: The CLDR provider module Cldr.Territory.Backend was not found
+
+06:29:48.493 [warning] Statecraft.Cldr: The CLDR provider module Cldr.Unit.Backend was not found
+    Updating crates.io index
+    warning: unused alias LMG
+    │
+ 12 │   alias Statecraft.Grammar.{SemanticSignature, LMG}
+    │   ~
+    │
+    └─ lib/statecraft/orbital/contribution.ex:12:3
+
+     warning: variable "bodies" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 186 │   def update_well_strength(well, bodies, contributions) do
+     │                                  ~~~~~~
+     │
+     └─ lib/statecraft/orbital/physics.ex:186:34: Statecraft.Orbital.Physics.update_well_strength/3
+
+error: failed to get `mld-core` as a dependency of package `statecraft_native v0.1.0 (/app/native/statecraft_native)`
+
+Caused by:
+  failed to load source for dependency `mld-core`
+
+Caused by:
+  Unable to update /markdown_ld/mld/crates/mld-core
+
+Caused by:
+  failed to read `/markdown_ld/mld/crates/mld-core/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)
+
+== Compilation error in file lib/statecraft/native.ex ==
+** (RuntimeError) calling `cargo metadata` failed.
+
+    (rustler 0.35.1) lib/rustler/compiler/config.ex:81: Rustler.Compiler.Config.metadata!/1
+    (rustler 0.35.1) lib/rustler/compiler/config.ex:63: Rustler.Compiler.Config.build/1
+    (rustler 0.35.1) lib/rustler/compiler.ex:8: Rustler.Compiler.compile_crate/3
+    lib/statecraft/native.ex:15: (module)
