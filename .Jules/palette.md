@@ -1,0 +1,3 @@
+## 2024-03-24 - Accessibility for Multi-State Toggles
+**Learning:** Custom multi-state UI elements (like the theme toggle) that group multiple icon-only interactive elements without visible text often fail to provide necessary context to screen reader users and sighted users. Just adding `aria-label` to the buttons is not enough to semantically group them.
+**Action:** When creating a custom multi-state toggle widget grouping multiple icon-only buttons, wrap the buttons in a container with `role="group"` and its own `aria-label` describing the group's purpose (e.g., "Theme selection"). Additionally, provide both `aria-label` (for screen readers) and `title` (for sighted users hovering over the button) for each individual button.
