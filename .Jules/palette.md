@@ -1,0 +1,3 @@
+## 2026-05-22 - Theme Toggle Accessibility Grouping
+**Learning:** Grouped icon-only multi-state toggles (like a theme switcher) require semantic grouping with `role="group"` and an accessible name (e.g., `aria-label="Theme preferences"`) on the container. Each individual icon-only button must also have an `aria-label` for screen readers and a `title` attribute for sighted users to explain the button's purpose since there's no visible text.
+**Action:** Always wrap multi-state icon toggles in a `role="group"` container with an `aria-label` and ensure each button within has both `aria-label` and `title`.
