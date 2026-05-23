@@ -1,0 +1,3 @@
+## 2024-03-24 - Standalone Selects and A11y in Phoenix LiveView
+**Learning:** In Phoenix LiveView apps, a standalone `<select>` element (not wrapped in a form) using `phx-change` is a common pattern for UI controls like theme switches. However, without an explicit `id` and a linked `<label for="...">`, it becomes inaccessible to screen readers, causing a poor experience for users relying on assistive technology.
+**Action:** Always ensure that standalone interactive elements like `<select>` have an `id` that matches a `for` attribute on an accompanying `<label>`, preserving semantic accessibility even without a surrounding form tag.
