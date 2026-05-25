@@ -1,0 +1,3 @@
+## 2024-05-25 - Grouping Icon-Only Interactive Elements
+**Learning:** When presenting users with grouped interactive elements that only contain icons (such as theme toggles for system, light, and dark modes), simply adding `aria-label` to each button isn't always enough to provide full semantic context to screen reader users. Without a container indicating the overarching purpose, these disconnected elements can be confusing.
+**Action:** Always wrap grouped icon-only elements (like a theme toggle, text alignment options, etc.) in a container with `role="group"` and an `aria-label` that describes the group's purpose. This provides a unified context and enhances the overall keyboard navigation and screen reader experience.
