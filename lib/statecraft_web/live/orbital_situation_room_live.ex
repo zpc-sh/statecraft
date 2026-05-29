@@ -273,6 +273,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
             phx-click="create_well"
             phx-value-name="New Semantic Well"
             class="mt-4 btn-secondary w-full"
+            phx-disable-with="Dropping Crystal..."
           >
             + Drop Semantic Crystal
           </button>
@@ -329,7 +330,7 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
               <div class="text-red-600 font-bold mt-2">
                 ETA to flip: <%= seconds %> seconds ⚡
               </div>
-              <button phx-click="trigger_flip" class="btn-primary mt-2">
+              <button phx-click="trigger_flip" class="btn-primary mt-2" phx-disable-with="Triggering Flip...">
                 Trigger Flip Now
               </button>
             <% {:approaching, estimate} -> %>
@@ -346,8 +347,8 @@ defmodule StatecraftWeb.OrbitalSituationRoomLive do
 
       <!-- Theme Selector -->
       <div class="theme-selector mt-6">
-        <label class="font-bold">Switch Theme:</label>
-        <select phx-change="switch_theme" name="theme" class="ml-2 border p-2 rounded">
+        <label for="theme-selector" class="font-bold">Switch Theme:</label>
+        <select id="theme-selector" phx-change="switch_theme" name="theme" class="ml-2 border p-2 rounded">
           <option value="shitpost_enlightenment" selected={@theme == :shitpost_enlightenment}>
             😂 Shitpost → Enlightenment
           </option>
