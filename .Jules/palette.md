@@ -1,0 +1,3 @@
+## 2024-05-29 - Accessibility Pattern: Form Input Associations in LiveView
+**Learning:** Standalone `phx-change` form inputs like `<select>` elements can easily lose screen reader association if they are not explicitly wrapped in a form with appropriate ID linkage. A common pattern in LiveView applications is to use standalone `<select>` tags for quick UI changes (like theme switching) without a full form structure.
+**Action:** Always verify that even standalone `<select>` or `<input>` elements have a clearly associated `<label>` using the `for` and `id` attributes to maintain structural accessibility for screen readers.
