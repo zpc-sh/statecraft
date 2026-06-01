@@ -1,0 +1,3 @@
+## 2024-05-14 - Add accessibility labels and loading states to Orbital Room
+**Learning:** Found `<select>` tags missing ID elements for `<label>` associations in LiveView templates. Added `id` and `for` attributes. Used `phx-disable-with` native Phoenix LiveView feature to add immediate feedback loading states for interaction buttons, an easy win that reduces apparent jank for asynchronous operations.
+**Action:** Always check form elements in `.heex` or `~H` strings for `id` and associated `label for=""`. Always apply `phx-disable-with` on buttons triggering `phx-click` to indicate action receipt.
