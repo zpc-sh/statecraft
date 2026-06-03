@@ -1,0 +1,3 @@
+## 2026-06-03 - Proper Grouping and Labeling for Multi-state Icon Toggles
+**Learning:** When using custom UI designs for multiple-choice settings (like a 3-way theme toggle) that rely entirely on icons, screen reader users miss both the individual function of the buttons and the context of what the group of buttons does. Sighted users can also struggle if the icons are ambiguous.
+**Action:** Always wrap grouped interactive items in a `role="group"` with its own describing `aria-label`. Additionally, ensure each icon-only button contains an `aria-label` for screen readers and a `title` attribute for sighted users using hover.
