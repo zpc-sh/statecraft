@@ -1,0 +1,3 @@
+## 2024-05-24 - Grouped Icon-Only Toggles Require Role Group
+**Learning:** When creating multi-state toggles (like theme switchers) that use icon-only buttons grouped together visually, screen readers struggle to understand the semantic relationship. Simply adding `aria-label` to each individual button isn't enough; the parent container MUST have `role="group"` and its own `aria-label` (e.g., "Theme preferences") so users understand these buttons form a single cohesive control.
+**Action:** Always wrap grouped icon-only toggles in a `role="group"` container with a descriptive `aria-label`, and ensure each individual button has an `aria-label` and `title` attribute.
