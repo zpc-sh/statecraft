@@ -1,0 +1,3 @@
+## 2025-01-01 - Icon-Only State Toggles
+**Learning:** Found an existing `theme_toggle` component with three icon-only buttons (System/Light/Dark) representing multi-state selection without any accessible names (`aria-label`) or visual tooltips (`title`), making it confusing for screen reader users to understand what each button does and what the group represents as a whole.
+**Action:** When grouping multiple multi-state icon-only toggle buttons, always wrap them in a container with `role="group"` and an `aria-label` for semantic grouping, and provide descriptive `aria-label` and `title` attributes on each individual interactive button.
