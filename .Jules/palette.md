@@ -1,0 +1,3 @@
+## 2024-06-12 - [Accessible Theme Toggle]
+**Learning:** Custom multi-state icon buttons (like a theme toggle) need a surrounding `role="group"` container with its own `aria-label` to be semantically grouped together for screen readers. In addition to the container, every single icon-only button must have its own `aria-label` and `title` to be accessible and usable by both screen reader and sighted users respectively.
+**Action:** Always wrap grouped custom icon toggles with `role="group"` and provide both an explicit group `aria-label` as well as individual `aria-label`s and `title`s on the inner buttons.
