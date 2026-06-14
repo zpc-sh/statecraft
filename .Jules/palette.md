@@ -1,0 +1,3 @@
+## 2024-06-14 - LiveView Async Feedback and Form A11y
+**Learning:** Found a pattern where buttons triggering async LiveView events (`phx-click="create_well"`, `phx-click="trigger_flip"`) lacked immediate loading feedback, which could lead to double submissions or user confusion. Additionally, standalone `<select>` inputs with `phx-change` handlers lacked explicit `<label for="...">` associations, which reduces accessibility for screen readers.
+**Action:** Always add `phx-disable-with="[Loading text...]"` to buttons that trigger async LiveView actions to provide native, immediate UI feedback. Ensure standalone `<select>` or other inputs that serve as interactive components maintain strict label associations using `id` and `for` attributes.
