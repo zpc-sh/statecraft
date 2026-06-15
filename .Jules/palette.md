@@ -1,0 +1,3 @@
+## 2024-06-15 - Multi-state toggle groups require semantic grouping and accessible names
+**Learning:** Custom multi-state toggle components (like the custom theme toggle switch with system, light, and dark buttons) often lack native semantic grouping. Furthermore, icon-only interactive elements in these groups miss accessible names, making them difficult to interact with for screen reader users and leaving sighted users guessing their specific function.
+**Action:** When creating or encountering a group of related interactive buttons, wrap them in a container with `role="group"` and provide a descriptive `aria-label` for the group. Always ensure each individual icon-only button has an `aria-label` (for screen readers) and a `title` (for sighted users on hover).
