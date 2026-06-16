@@ -1,0 +1,3 @@
+## 2024-03-24 - Grouping and Labeling Icon-Only Toggles
+**Learning:** Icon-only toggles (like theme switchers) need both individual `aria-label` (and `title` for sighted users) attributes on the buttons AND a semantic grouping wrapper with `role="group"` and an overarching `aria-label` to provide proper context to screen readers, instead of just individual buttons without labels.
+**Action:** When creating or modifying multi-state or grouped icon-only controls, always ensure the container has `role="group"` with an `aria-label`, and each interactive child has descriptive `aria-label` and `title` attributes.
