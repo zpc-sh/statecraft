@@ -1,0 +1,3 @@
+## 2024-05-18 - Semantic Grouping for Multi-State Toggles
+**Learning:** When using custom icon-only multi-state toggles (like theme switchers), they lack the native semantics of `<select>` or radio button groups. Individual `aria-label` attributes aren't enough; the entire component needs `role="group"` and its own `aria-label` to provide context for screen readers. Also, custom toggles often lack clear focus indicators compared to native elements.
+**Action:** When creating grouped interactive icon buttons, always wrap them in a container with `role="group"` and `aria-label`. Ensure each inner button has its own `aria-label`, `title` (for tooltips), and explicit focus states (e.g. `focus-visible:ring-2`).
