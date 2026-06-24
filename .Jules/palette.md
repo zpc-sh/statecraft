@@ -1,0 +1,3 @@
+## 2025-03-05 - LiveView Accessibility & Interactivity Refinements
+**Learning:** Found standalone `phx-change` `<select>` elements without explicit `for` and `id` linkages to their labels, impairing screen reader context. Also noted interactive `<button>` elements launching async actions without `phx-disable-with` attributes, leading to missing loading states and potential double-clicks.
+**Action:** Always link standalone labels to inputs using matching `for` and `id` attributes. Consistently apply `phx-disable-with` on LiveView buttons that trigger async actions to provide immediate visual feedback.
