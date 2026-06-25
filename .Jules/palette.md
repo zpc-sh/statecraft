@@ -1,0 +1,3 @@
+## 2026-06-25 - Grouped Icon Toggles Accessibility
+**Learning:** Icon-only toggles without visible text labels require not just individual `aria-label` and `title` attributes, but when part of a multi-state switch (like a theme toggle), they must be wrapped in a container with `role="group"` and a descriptive `aria-label`. Furthermore, custom interactive elements must explicitly define keyboard focus states (e.g., `focus-visible:ring-2`) to remain accessible to keyboard users.
+**Action:** Always add `role="group"` and an `aria-label` to containers of related icon-only buttons, ensure each button has an `aria-label` and `title`, and verify explicit `focus-visible` utility classes are present.
