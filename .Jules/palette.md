@@ -1,0 +1,3 @@
+## 2024-03-21 - Custom multi-state icon toggles accessibility
+**Learning:** Icon-only multi-state toggles (like theme switchers) need explicit grouping and labels to be accessible. Screen readers cannot infer the group's purpose or the individual buttons' purposes from icons alone. Also, keyboard users need visible focus states to know which toggle is currently selected or focused.
+**Action:** When implementing or fixing custom multi-state icon toggles, always wrap them in a container with `role="group"` and an `aria-label` describing the group. Ensure each individual button has an `aria-label`, a `title` (for tooltips), and explicit keyboard focus states (e.g., `focus-visible:ring-2 focus-visible:ring-primary focus-visible:outline-none`).
