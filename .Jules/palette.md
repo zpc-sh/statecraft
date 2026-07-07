@@ -1,0 +1,3 @@
+## 2024-07-07 - Accessible Grouped Icon Toggles
+**Learning:** Icon-only interactive elements (like theme toggles) need explicit semantic grouping (`role="group"`, container `aria-label`), individual accessibility names (`aria-label`, `title`), and distinct visual focus states (`focus-visible:ring-2`) to be fully accessible to screen readers and keyboard users.
+**Action:** When creating or modifying a group of icon-only interactive elements, ensure the container uses `role="group"` with an `aria-label`, and each child element includes an `aria-label`, a `title` attribute for tooltips, and an explicit focus outline.
