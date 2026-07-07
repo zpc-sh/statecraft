@@ -201,7 +201,17 @@ defmodule Statecraft.Grammar.SemanticSignature do
 
   defp compute_emotional_tone(content) do
     # Placeholder: sentiment analysis
-    emotional_words = ["love", "hate", "fear", "joy", "anger", "sad", "happy", "terrible", "amazing"]
+    emotional_words = [
+      "love",
+      "hate",
+      "fear",
+      "joy",
+      "anger",
+      "sad",
+      "happy",
+      "terrible",
+      "amazing"
+    ]
 
     matches =
       Enum.count(emotional_words, fn word ->
